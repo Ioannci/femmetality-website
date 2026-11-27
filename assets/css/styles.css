@@ -356,6 +356,11 @@ body::before {
   opacity: 0.9; transition: opacity .25s var(--ease);
 }
 .lang-switch:hover { opacity: 1; }
+/* Alle drei Flaggen sichtbar; die aktuelle Sprache ist hervorgehoben */
+.lang-switch:not(.is-active) { opacity: 0.5; }
+.lang-switch:not(.is-active):hover { opacity: 1; }
+.lang-switch.is-active { pointer-events: none; }
+.lang-switch.is-active .lang-flag { box-shadow: 0 0 0 1.5px var(--gold-soft, #c2a878); }
 .lang-switch .lang-flag {
   width: 22px; height: 15px; display: block; border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(0,0,0,.10);

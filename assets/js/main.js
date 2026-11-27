@@ -101,6 +101,13 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---- Kontaktformular → mailto -------------------------------- */
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
+  // Meldungen in der Sprache der jeweiligen Seite (<html lang="…">)
+  const FORM_TEXT = {
+    de: { missing: "Bitte fülle alle Felder aus.", sent: "Dein E-Mail-Programm öffnet sich — danke für deine Nachricht!" },
+    en: { missing: "Please fill in all fields.", sent: "Your email app is opening — thank you for your message!" },
+    sr: { missing: "Molim te, popuni sva polja.", sent: "Otvara se tvoj e-mail program — hvala ti na poruci!" },
+  };
+  const formText = FORM_TEXT[document.documentElement.lang] || FORM_TEXT.de;
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = form.name.value.trim();
@@ -108,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = form.message.value.trim();
 
     if (!name || !email || !message) {
-      note.textContent = "Bitte fülle alle Felder aus.";
+      note.textContent = formText.missing;
       note.style.color = "#A23B3B";
       return;
     }
@@ -117,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
     window.location.href = `mailto:info@femmetality.com?subject=${subject}&body=${body}`;
 
-    note.textContent = "Dein E-Mail-Programm öffnet sich — danke für deine Nachricht!";
+    note.textContent = formText.sent;
     note.style.color = "#2d4a3e";
   });
 });

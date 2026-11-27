@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Femmetality — Mentorstvo za žene koje žele više od života</title>
+  <meta name="description" content="Femmetality vodi žene koje se osećaju izgubljeno nazad ka sebi — ženstveno, unapologetic i bezvremeno. 1:1 mentorstvo i programi." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Femmetality — Vrati se sebi." />
+  <meta property="og:description" content="Mentorstvo za žene koje žele više od života. Ženstveno. Unapologetic. Bezvremeno." />
+  <meta property="og:type" content="website" />
+
+  <!-- Sprachverknüpfung / language alternates -->
+  <link rel="alternate" hreflang="de" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en.html" />
+  <link rel="alternate" hreflang="sr" href="sr.html" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Forest & Bone — seriös, vertrauenswürdig, ruhig */
+            bg: '#f4efe6', bg2: '#e8dfd0',
+            plum: '#2d4a3e', plumDeep: '#1a2e25', plumSoft: '#34564a',
+            gold: '#2d4a3e', goldSoft: '#c2a878',
+            blush: '#c2a878', blushSoft: '#efe6d6',
+            creamCard: '#faf6ee', mutedFg: '#5a6b62', hair: '#d4c8b5',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['Montserrat', 'sans-serif'],
+            accent: ['"Cormorant Garamond"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Three.js (für den animierten Hero-Shader) — wird zur Laufzeit vom CDN geladen.
+       Wenn nicht verfügbar (offline/WebGL aus), greift automatisch der CSS-Verlauf-Fallback. -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+
+  <!-- Zentrale Konfiguration — hier einmalig ändern, wirkt überall -->
+  <script>
+    const STRIPE_RISE_AND_SHINE = "https://buy.stripe.com/7sYaEZdcS1ku3CcbHN2Ry05";
+    const STRIPE_SOCIETY = "https://buy.stripe.com/eVq9AV7Sy9R00q08vB2Ry04";
+    const BUCHUNGS_LINK = "https://calendly.com/femmetality-30min/30min";
+  </script>
+</head>
+
+<body class="font-body antialiased">
+
+  <!-- ===================== NAV ===================== -->
+  <nav id="nav" class="fixed top-0 inset-x-0 z-50 py-5">
+    <div class="shell flex items-center justify-between">
+      <a href="#start" class="wordmark text-plumDeep text-lg md:text-xl">FEMMETALITY</a>
+
+      <div class="hidden lg:flex items-center gap-9">
+        <a href="#fuer-dich" class="nav-link link-underline text-plumDeep/90">Za tebe</a>
+        <a href="#ueber" class="nav-link link-underline text-plumDeep/90">O meni</a>
+        <a href="#ansatz" class="nav-link link-underline text-plumDeep/90">Pristup</a>
+        <a href="#angebote" class="nav-link link-underline text-plumDeep/90">Ponuda</a>
+        <a href="#kontakt" class="nav-link link-underline text-plumDeep/90">Kontakt</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" hreflang="de" class="lang-switch" title="Deutsch" aria-label="Auf Deutsch wechseln">
+          <svg class="lang-flag" viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>
+        </a>
+        <a href="en.html" hreflang="en" class="lang-switch" title="English" aria-label="Switch to English">
+          <svg class="lang-flag" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>
+        </a>
+        <a href="sr.html" hreflang="sr" class="lang-switch is-active" aria-current="page" title="Srpski" aria-label="Prebaci na srpski">
+          <svg class="lang-flag" viewBox="0 0 90 60" preserveAspectRatio="none" aria-hidden="true"><rect width="90" height="20" fill="#C6363C"/><rect y="20" width="90" height="20" fill="#0C4076"/><rect y="40" width="90" height="20" fill="#fff"/><path d="M26 13h12l1-5-3 2-3-4-3 4-3-2z" fill="#EDB92E"/><path d="M25 15h14v13c0 6-4 10-7 11-3-1-7-5-7-11z" fill="#C6363C" stroke="#EDB92E" stroke-width="1.2"/><path d="M32 17v20M26 24h12" stroke="#fff" stroke-width="2.4"/></svg>
+        </a>
+        <a href="#" data-booking class="btn btn-primary hidden sm:inline-flex">Zakaži razgovor</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <header id="start" class="hero-dark on-dark relative pt-40 pb-28 md:pt-52 md:pb-36 overflow-hidden">
+      <!-- Animierter WebGL-Shader-Hintergrund (Three.js). Fällt auf einen CSS-Verlauf zurück,
+           falls WebGL/JS nicht verfügbar ist. Siehe assets/js/hero-shader.js -->
+      <div id="hero-shader" class="hero-shader" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="shell relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-7">
+          <span class="eyebrow eyebrow-light reveal">Mentorstvo za žene</span>
+          <h1 class="display-hero mt-6 text-bg reveal" data-delay="1">
+            Vrati se<br />
+            <span class="accent-italic text-blush">sebi.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-lg md:text-xl text-bg/75 reveal" data-delay="2">
+            Za žene koje se osećaju izgubljeno — a duboko u sebi znaju da im je namenjeno više.
+            Pratim te na putu da ponovo pronađeš svoju snagu: <span class="text-goldSoft font-medium">ženstvena, slobodna, divna.</span>
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-4 reveal" data-delay="3">
+            <a href="#" data-booking class="btn btn-gold">Zakaži prvi razgovor</a>
+            <a href="#ansatz" class="btn btn-ghost">Moj pristup</a>
+          </div>
+          <div class="mt-12 flex items-center gap-8 reveal" data-delay="4">
+            <div>
+              <div class="font-display text-3xl text-goldSoft">100+</div>
+              <div class="text-xs tracking-widest uppercase text-bg/55 mt-1">žena koje sam pratila</div>
+            </div>
+            <div class="w-px h-10 bg-white/20"></div>
+            <div>
+              <div class="font-display text-3xl text-goldSoft">Od 2019.</div>
+              <div class="text-xs tracking-widest uppercase text-bg/55 mt-1">kao mentorka</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal" data-delay="2">
+          <div class="framed framed-light">
+            <img src="assets/img/1.jpg" alt="Femmetality — lično mentorstvo za žene" class="w-full aspect-[4/5] object-cover rounded block" />
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ===================== WERTE-MARQUEE ===================== -->
+    <section aria-hidden="true" class="py-6 border-y border-hair bg-bg2/60">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span>Ženstvenost</span><span class="dot">✦</span><span>Unapologetic</span><span class="dot">✦</span><span>Bezvremeno</span><span class="dot">✦</span>
+          <span>Samopoštovanje</span><span class="dot">✦</span><span>Jasnoća</span><span class="dot">✦</span>
+          <span>Ženstvenost</span><span class="dot">✦</span><span>Unapologetic</span><span class="dot">✦</span><span>Bezvremeno</span><span class="dot">✦</span>
+          <span>Samopoštovanje</span><span class="dot">✦</span><span>Jasnoća</span><span class="dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FÜR DICH, WENN ===================== -->
+    <section id="fuer-dich" class="py-24 md:py-32">
+      <div class="shell grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5 reveal">
+          <span class="eyebrow">Za tebe, ako…</span>
+          <h2 class="display-xl mt-6 text-plumDeep">
+            Funkcionišeš.<br />
+            Ali ne <span class="accent-italic text-plum">živiš</span>.
+          </h2>
+          <p class="mt-6 text-mutedFg max-w-md">
+            Spolja sve deluje u redu. Iznutra je tu ta tiha čežnja za nečim što je konačno
+            zaista <em>tvoje</em>. Upravo tu počinje naš zajednički rad.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 reveal" data-delay="1">
+          <ul class="space-y-6">
+            <li class="flex gap-5 items-start pb-6 border-b border-hair">
+              <span class="font-display italic text-gold text-xl leading-none mt-1">01</span>
+              <p class="text-lg text-plumDeep/90">Ispunjavaš svačija očekivanja — samo tvoja ostaju po strani.</p>
+            </li>
+            <li class="flex gap-5 items-start pb-6 border-b border-hair">
+              <span class="font-display italic text-gold text-xl leading-none mt-1">02</span>
+              <p class="text-lg text-plumDeep/90">Negde između uloga i rutina izgubila si sebe.</p>
+            </li>
+            <li class="flex gap-5 items-start pb-6 border-b border-hair">
+              <span class="font-display italic text-gold text-xl leading-none mt-1">03</span>
+              <p class="text-lg text-plumDeep/90">Čezneš da prestaneš da se umanjuješ — i da budeš potpuno svoja.</p>
+            </li>
+            <li class="flex gap-5 items-start">
+              <span class="font-display italic text-gold text-xl leading-none mt-1">04</span>
+              <p class="text-lg text-plumDeep/90">Želiš više od života — i spremna si da to sebi konačno dozvoliš.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MANIFEST / PULL-QUOTE ===================== -->
+    <section class="py-20 md:py-28 bg-plumDeep on-dark text-bg overflow-hidden relative">
+      <div class="shell max-w-4xl text-center reveal">
+        <svg class="mx-auto mb-8 text-goldSoft" width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 5C5 6.5 3.5 9 3.5 12.5c0 2.7 1.7 4.5 4 4.5 2 0 3.5-1.5 3.5-3.5S9.6 10 7.8 10c-.4 0-.8.1-1.1.2.4-1.6 1.6-2.9 3-3.7L7.5 5Zm9 0C14 6.5 12.5 9 12.5 12.5c0 2.7 1.7 4.5 4 4.5 2 0 3.5-1.5 3.5-3.5S18.6 10 16.8 10c-.4 0-.8.1-1.1.2.4-1.6 1.6-2.9 3-3.7L16.5 5Z"/></svg>
+        <p class="pull-quote text-bg">
+          „Ne moraš da izmišljaš sebe iznova. Dovoljno je da se
+          <span class="text-goldSoft">setiš</span> — žene koja si oduvek bila.“
+        </p>
+        <p class="mt-8 text-sm tracking-[0.3em] uppercase text-bg/60">— Femmetality</p>
+      </div>
+    </section>
+
+    <!-- ===================== ÜBER FEMMETALITY ===================== -->
+    <section id="ueber" class="py-24 md:py-32">
+      <div class="shell grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1 reveal">
+          <div class="framed">
+            <img src="assets/img/2.jpg" alt="O Femmetality — tvoja mentorka" class="w-full aspect-[4/5] object-cover rounded block" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 order-1 lg:order-2 reveal" data-delay="1">
+          <span class="eyebrow">O Femmetality</span>
+          <h2 class="display-lg mt-6 text-plumDeep">
+            Verujem u žene koje sebi dozvoljavaju da budu <span class="accent-italic text-plum">potpuno</span> svoje.
+          </h2>
+          <div class="mt-6 space-y-5 text-mutedFg max-w-xl">
+            <p>
+              Femmetality je nastala iz jednog uverenja: prava snaga ne nastaje tako što postajemo
+              tvrđe — već tako što sebi dozvolimo da budemo mekše, jasnije i beskompromisnije
+              svoje.
+            </p>
+            <p>
+              Kao mentorka, pratim žene na životnim prekretnicama — kada stari život više ne odgovara,
+              a novi još traži hrabrost. Moj pristup spaja žensku dubinu sa jasnom strukturom:
+              bez površnih „mindset flastera“, već stvarna, bezvremena promena.
+            </p>
+          </div>
+          <div class="mt-9 flex flex-wrap gap-x-10 gap-y-4">
+            <div class="flex items-center gap-3 text-sm text-plumDeep">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="text-gold"><path d="m20 6-11 11-5-5"/></svg>
+              Sertifikovana kouč i mentorka
+            </div>
+            <div class="flex items-center gap-3 text-sm text-plumDeep">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="text-gold"><path d="m20 6-11 11-5-5"/></svg>
+              1:1 · Grupe · Retreati
+            </div>
+            <div class="flex items-center gap-3 text-sm text-plumDeep">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="text-gold"><path d="m20 6-11 11-5-5"/></svg>
+              100+ žena koje sam pratila
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ANSATZ — DREI SÄULEN ===================== -->
+    <section id="ansatz" class="py-24 md:py-32 bg-bg2/70 border-y border-hair">
+      <div class="shell">
+        <div class="max-w-2xl reveal">
+          <span class="eyebrow">Moj pristup</span>
+          <h2 class="display-xl mt-6 text-plumDeep">Tri stuba, jedan put do tebe.</h2>
+          <p class="mt-6 text-mutedFg">
+            Femmetality počiva na tri vrednosti koje nose ceo naš rad — i koje te, korak po korak,
+            vraćaju u tvoju snagu.
+          </p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <!-- Säule 1 -->
+          <article class="card p-8 md:p-10 reveal" data-delay="1">
+            <div class="flex items-center justify-between mb-6">
+              <span class="pillar-num">I</span>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d4a3e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z"/></svg>
+            </div>
+            <h3 class="font-display text-2xl text-plumDeep">Ženstvenost</h3>
+            <p class="mt-4 text-mutedFg text-[0.95rem]">
+              Tvoja ženstvenost nije slabost, već tvoja supermoć. Izvlačimo je iz senke —
+              intuitivno, senzualno, snažno.
+            </p>
+          </article>
+
+          <!-- Säule 2 -->
+          <article class="card p-8 md:p-10 reveal" data-delay="2">
+            <div class="flex items-center justify-between mb-6">
+              <span class="pillar-num">II</span>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d4a3e" stroke-width="1.2"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>
+            </div>
+            <h3 class="font-display text-2xl text-plumDeep">Unapologetic</h3>
+            <p class="mt-4 text-mutedFg text-[0.95rem]">
+              Ne moraš da se izvinjavaš ni za šta što te čini tobom. Učiš da zauzmeš svoj prostor,
+              da jasno kažeš „ne“ i da bez kajanja budeš potpuno svoja.
+            </p>
+          </article>
+
+          <!-- Säule 3 -->
+          <article class="card p-8 md:p-10 reveal" data-delay="3">
+            <div class="flex items-center justify-between mb-6">
+              <span class="pillar-num">III</span>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d4a3e" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3 class="font-display text-2xl text-plumDeep">Bezvremeno</h3>
+            <p class="mt-4 text-mutedFg text-[0.95rem]">
+              Bez brzih trikova koji sutra nestanu. Gradimo temelj koji ostaje — verziju tebe
+              koja traje i posle trendova i životnih faza.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO-TESTIMONIAL (ANJA) ===================== -->
+    <section class="testimonial-video" id="testimonial">
+
+      <div class="section-header reveal">
+        <span class="eyebrow center">Jedan glas</span>
+        <h2 class="display-xl mt-6 text-plumDeep">Šta žene doživljavaju <em class="accent-italic text-plum">uz Femmetality.</em></h2>
+      </div>
+
+      <a href="https://vimeo.com/1197454315"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="trailer-preview testimonial-preview reveal"
+         aria-label="Pogledaj Anjino iskustvo">
+
+        <img src="assets/img/testimonial-anja.jpg"
+             alt="Anja iz Novafaces — pregled videa"
+             class="trailer-image" onerror="this.style.display='none'" />
+
+        <div class="trailer-overlay">
+          <div class="trailer-play-button">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M8 5v14l11-7z" fill="#f4efe6"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Zitat unter dem Video -->
+      <blockquote class="testimonial-quote reveal">
+        <p>„Ranije sam bila toliko stidljiva da se nikada ne bih usudila da stanem pred druge ljude.
+        Danas držim sopstvene obuke u svojoj radnji. Femmetality me je izvela
+        na videlo.“</p>
+        <cite>— Anja, vlasnica Novafaces, Minhen</cite>
+      </blockquote>
+
+    </section>
+
+    <!-- ===================== ANGEBOTE ===================== -->
+    <section id="angebote" class="py-24 md:py-32">
+      <div class="shell">
+        <div class="max-w-2xl reveal">
+          <span class="eyebrow">Ponuda</span>
+          <h2 class="display-xl mt-6 text-plumDeep">Kako radimo zajedno.</h2>
+          <p class="mt-6 text-mutedFg">
+            Tri puta da pronađeš svoj — od prvog trenutka jasnoće do duboke transformacije.
+          </p>
+        </div>
+
+        <!-- ───────── BEREICH 1 — Der erste Schritt (Einstieg) ───────── -->
+        <div class="mt-14 reveal">
+          <span class="eyebrow">Prvi korak</span>
+        </div>
+        <article class="card mt-8 p-8 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10 items-center reveal" data-delay="1">
+          <div class="md:col-span-8">
+            <h3 class="font-display text-2xl md:text-3xl text-plumDeep">Femmetality Reset</h3>
+            <p class="price-meta mt-2 text-sm text-mutedFg">Početak · Pojedinačna sesija · 1:1</p>
+            <p class="mt-4 text-mutedFg text-[0.95rem] max-w-xl">
+              Za žene koje osećaju: ovako više ne može. Intenzivna 1:1 sesija koja ti donosi
+              jasnoću o tvojoj najvećoj unutrašnjoj blokadi — i prvu promenu perspektive.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex flex-col items-start md:items-end gap-4">
+            <a href="#" onclick="window.open(BUCHUNGS_LINK, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-primary w-full md:w-auto">Zakaži Reset</a>
+          </div>
+        </article>
+
+        <hr class="border-0 border-t border-hair my-16 md:my-20" />
+
+        <!-- ───────── BEREICH 2 — Die 1:1-Reise (Premium-Pakete) ───────── -->
+        <div class="reveal">
+          <span class="eyebrow">Lična podrška</span>
+        </div>
+        <div class="mt-10 grid lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Femmetality Core -->
+          <article class="card p-8 md:p-10 flex flex-col reveal" data-delay="1">
+            <h3 class="font-display text-2xl text-plumDeep">Femmetality Core</h3>
+            <p class="price-meta mt-2 text-sm text-mutedFg">6 nedelja · 1:1 podrška</p>
+            <p class="mt-5 text-mutedFg text-[0.95rem]">
+              Za žene koje žele da vode same sebe i da prestanu da se stalno preispituju.
+            </p>
+            <ul class="mt-6 space-y-3 flex-1">
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Nedeljne 1:1 sesije</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Samopoštovanje, granice i stav</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Razrešavanje ograničavajućih obrazaca</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Podrška između sesija</li>
+            </ul>
+            <p class="mt-6 text-xs text-mutedFg">Obim i investiciju dogovaramo na prvom razgovoru</p>
+            <button type="button" onclick="window.open(BUCHUNGS_LINK, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-ghost mt-4 w-full">Zakaži besplatan prvi razgovor</button>
+          </article>
+
+          <!-- Femmetality Elevation (BELIEBT · dunkle Karte) -->
+          <article class="card card-feature p-8 md:p-10 flex flex-col reveal lg:-translate-y-4" data-delay="2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl text-bg">Femmetality Elevation</h3>
+              <span class="text-[0.62rem] tracking-[0.22em] uppercase bg-bg text-plumDeep px-3 py-1 rounded-full">Omiljeno</span>
+            </div>
+            <p class="price-meta mt-2 text-sm">3 meseca · Intenzivno 1:1</p>
+            <p class="mt-5 text-bg/80 text-[0.95rem]">
+              Za žene koje traže duboku promenu i emocionalnu stabilnost.
+            </p>
+            <ul class="mt-6 space-y-3 flex-1">
+              <li class="feat-item text-bg/90"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2a878" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Intenzivne 1:1 sesije</li>
+              <li class="feat-item text-bg/90"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2a878" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Dubinski rad na identitetu</li>
+              <li class="feat-item text-bg/90"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2a878" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Integracija u svakodnevicu i odnose</li>
+              <li class="feat-item text-bg/90"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2a878" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Kontinuirana podrška</li>
+            </ul>
+            <p class="mt-6 text-xs text-bg/60">Obim i investiciju dogovaramo na prvom razgovoru</p>
+            <button type="button" onclick="window.open(BUCHUNGS_LINK, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-gold mt-4 w-full">Zakaži besplatan prvi razgovor</button>
+          </article>
+
+          <!-- Femmetality Mastery -->
+          <article class="card p-8 md:p-10 flex flex-col reveal" data-delay="3">
+            <h3 class="font-display text-2xl text-plumDeep">Femmetality Mastery</h3>
+            <p class="price-meta mt-2 text-sm text-mutedFg">6 meseci · High-level 1:1</p>
+            <p class="mt-5 text-mutedFg text-[0.95rem]">
+              Za žene koje žele da svoj život preusmere iznutra ka spolja.
+            </p>
+            <ul class="mt-6 space-y-3 flex-1">
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Lična high-level podrška</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Rad na nivou identiteta i odluka</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Duboka integracija u sve oblasti života</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Ekskluzivan, lični pristup</li>
+            </ul>
+            <p class="mt-6 text-xs text-mutedFg">Obim i investiciju dogovaramo na prvom razgovoru</p>
+            <button type="button" onclick="window.open(BUCHUNGS_LINK, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-ghost mt-4 w-full">Zakaži besplatan prvi razgovor</button>
+          </article>
+        </div>
+
+        <hr class="border-0 border-t border-hair my-16 md:my-20" />
+
+        <!-- ───────── BEREICH 3 — In deinem Tempo (Selbstlern & Community) ───────── -->
+        <div class="reveal">
+          <span class="eyebrow">Radije samostalno?</span>
+        </div>
+        <div class="mt-10 grid lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- Rise & Shine (Onlinekurs mit Vimeo-Trailer) -->
+          <article class="card p-6 md:p-8 grid md:grid-cols-2 gap-6 md:gap-8 items-center reveal" data-delay="1">
+            <div>
+              <a href="https://vimeo.com/1062816782" target="_blank" rel="noopener noreferrer" class="trailer-preview" aria-label="Pogledaj trejler za Rise and Shine">
+                <img src="assets/img/6.jpg" alt="Rise and Shine — pregled trejlera" class="trailer-image" onerror="this.style.display='none'" />
+                <div class="trailer-overlay">
+                  <div class="trailer-play-button">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                      <path d="M8 5v14l11-7z" fill="#f4efe6"/>
+                    </svg>
+                  </div>
+                </div>
+              </a>
+              <p class="trailer-caption">▶ Pogledaj trejler · oko 2 min</p>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-display text-2xl text-plumDeep">Rise &amp; Shine</h3>
+              <p class="price-meta mt-2 text-sm text-mutedFg">Online kurs · 12 meseci pristupa</p>
+              <p class="mt-4 text-mutedFg text-[0.95rem]">
+                Za žene koje žele da prestanu samo da funkcionišu — i da ponovo počnu da osećaju
+                sebe. Primenljivo u svakodnevici, duboko, iskreno — i potpuno bez pritiska.
+              </p>
+              <a href="#" onclick="window.open(STRIPE_RISE_AND_SHINE, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-primary mt-5 w-full sm:w-auto">Započni kurs</a>
+            </div>
+          </article>
+
+          <!-- Femmetality Society (monatliche Mitgliedschaft) -->
+          <article class="card p-8 md:p-10 flex flex-col reveal" data-delay="2">
+            <h3 class="font-display text-2xl text-plumDeep">Femmetality Society</h3>
+            <p class="price-meta mt-2 text-sm text-mutedFg">Mesečno članstvo · Grupa · online</p>
+            <p class="mt-5 text-mutedFg text-[0.95rem]">
+              Siguran prostor za žene na njihovom putu. Jednom mesečno se viđamo uživo — uz
+              inspiraciju, vođenu vežbu i vreme za tvoja pitanja. Da ne ideš sama.
+            </p>
+            <ul class="mt-6 space-y-3 flex-1">
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>1 poziv uživo mesečno (90 min)</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Tema meseca + otvoreni Q&amp;A deo</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Snimak svakog poziva</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Vežba za refleksiju posle svakog susreta</li>
+              <li class="feat-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m20 6-11 11-5-5"/></svg>Otkazivo svakog meseca — bez obaveze</li>
+            </ul>
+            <a href="#" onclick="window.open(STRIPE_SOCIETY, '_blank', 'noopener,noreferrer'); return false;" class="btn btn-ghost mt-5 w-full">Pridruži se Society zajednici</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="py-24 md:py-32">
+      <div class="shell grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4 reveal">
+          <span class="eyebrow">Pitanja</span>
+          <h2 class="display-lg mt-6 text-plumDeep">Pre nego što<br/>kreneš.</h2>
+          <p class="mt-5 text-mutedFg max-w-xs">
+            Još nisi sigurna? Na prvom razgovoru u miru razjasnimo sve što je lično.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 reveal" data-delay="1">
+          <div class="faq">
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Kome je Femmetality namenjena?
+                <svg class="faq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="faq-panel"><p class="pt-1 pb-6">Ženama koje osećaju da im je moguće više — bez obzira na godine ili životnu fazu. Ako si spremna da sebi ponovo daš prioritet, na pravom si mestu.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Kako izgleda prvi razgovor?
+                <svg class="faq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="faq-panel"><p class="pt-1 pb-6">To je neobavezan razgovor (oko 30 min, online) u kojem zajedno sagledavamo tvoju situaciju i otkrivamo da li i kako mogu najbolje da te podržim.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Online ili uživo?
+                <svg class="faq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="faq-panel"><p class="pt-1 pb-6">Mentorstvo se uglavnom odvija online, tako da možemo da radimo bez obzira na to gde se nalaziš. Retreat dani i posebni formati održavaju se uživo.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Po čemu se razlikuješ od klasičnog coachinga?
+                <svg class="faq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="faq-panel"><p class="pt-1 pb-6">Femmetality spaja žensku dubinu sa jasnom strukturom. Nije reč o brzim trikovima, već o bezvremenoj promeni koja zaista ostaje.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAKT ===================== -->
+    <section id="kontakt" class="pt-10 pb-24 md:pb-32">
+      <div class="shell">
+
+        <!-- Buchungs-CTA-Band -->
+        <div class="bg-plumDeep on-dark text-bg rounded-lg px-8 py-14 md:px-16 md:py-20 text-center relative overflow-hidden reveal">
+          <span class="eyebrow center !text-goldSoft justify-center">Tvoj sledeći korak</span>
+          <h2 class="display-xl mt-6 text-bg">Spremna da budeš potpuno svoja?</h2>
+          <p class="mt-5 text-bg/75 max-w-xl mx-auto">
+            Zakaži svoj besplatan prvi razgovor — prvi korak nazad ka sebi.
+          </p>
+          <a href="#" data-booking class="btn btn-gold mt-9">Zakaži prvi razgovor</a>
+        </div>
+
+        <!-- Kontaktformular -->
+        <div class="grid lg:grid-cols-12 gap-12 mt-20 items-start">
+          <div class="lg:col-span-5 reveal">
+            <span class="eyebrow">Piši mi</span>
+            <h3 class="display-lg mt-6 text-plumDeep">Hajde da se<br/>povežemo.</h3>
+            <p class="mt-6 text-mutedFg max-w-sm">
+              Radije bi prvo da pišeš? Ostavi mi poruku — javiću ti se lično.
+            </p>
+            <a href="mailto:info@femmetality.com" class="link-underline inline-block mt-8 font-display text-xl text-plum">info@femmetality.com</a>
+            <div class="mt-8">
+              <p class="text-xs tracking-[0.2em] uppercase text-mutedFg mb-3">Prati me</p>
+              <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/ffemmetality/" target="_blank" rel="noopener noreferrer" aria-label="Femmetality na Instagramu" class="social-pill-light">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@femmetality" target="_blank" rel="noopener noreferrer" aria-label="Femmetality na TikToku" class="social-pill-light">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal" data-delay="1">
+            <form id="contact-form" class="grid sm:grid-cols-2 gap-5" novalidate>
+              <div class="field">
+                <label for="name">Tvoje ime</label>
+                <input type="text" id="name" name="name" placeholder="Ime i prezime" required />
+              </div>
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="ti@primer.rs" required />
+              </div>
+              <div class="field sm:col-span-2">
+                <label for="message">Tvoja poruka</label>
+                <textarea id="message" name="message" rows="5" placeholder="Napiši mi gde se trenutno nalaziš…" required></textarea>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+                <button type="submit" class="btn btn-primary">Pošalji poruku</button>
+                <span id="form-note" class="text-sm text-mutedFg" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-plumDeep text-bg/80 pt-16 pb-10">
+    <div class="shell">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="wordmark text-bg text-xl">FEMMETALITY</div>
+          <p class="mt-5 max-w-xs text-bg/60 text-sm leading-relaxed">
+            Mentorstvo za žene koje žele više od života. Ženstveno. Unapologetic. Bezvremeno.
+          </p>
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <h4 class="text-xs tracking-[0.25em] uppercase text-bg/50 font-body mb-4">Navigacija</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#ansatz" class="link-underline hover:text-bg">Pristup</a></li>
+            <li><a href="#angebote" class="link-underline hover:text-bg">Ponuda</a></li>
+            <li><a href="#kontakt" class="link-underline hover:text-bg">Kontakt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col md:flex-row gap-4 justify-between items-center text-xs text-bg/45">
+        <span>© <span id="year"></span> Femmetality. Sva prava zadržana.</span>
+        <div class="flex gap-6">
+          <a href="impressum.html" class="link-underline hover:text-bg">Impresum</a>
+          <a href="datenschutz.html" class="link-underline hover:text-bg">Zaštita podataka</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/hero-shader.js"></script>
+</body>
+</html>
