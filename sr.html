@@ -579,6 +579,11 @@
                 <button type="submit" class="btn btn-primary">Pošalji poruku</button>
                 <span id="form-note" class="text-sm text-mutedFg" role="status" aria-live="polite"></span>
               </div>
+              <!-- Spam-Schutz: für Menschen unsichtbar, muss leer bleiben -->
+              <div hidden aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="sm:col-span-2 text-xs text-mutedFg">Tvoje podatke koristimo samo da bismo odgovorili na tvoju poruku. Više u <a href="datenschutz.html" class="underline">politici privatnosti (na nemačkom)</a>.</p>
             </form>
           </div>
         </div>

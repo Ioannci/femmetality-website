@@ -575,6 +575,11 @@
                 <button type="submit" class="btn btn-primary">Send message</button>
                 <span id="form-note" class="text-sm text-mutedFg" role="status" aria-live="polite"></span>
               </div>
+              <!-- Spam-Schutz: für Menschen unsichtbar, muss leer bleiben -->
+              <div hidden aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="sm:col-span-2 text-xs text-mutedFg">We only use your details to answer your message. More in our <a href="datenschutz.html" class="underline">privacy policy (in German)</a>.</p>
             </form>
           </div>
         </div>

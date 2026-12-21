@@ -101,7 +101,7 @@ Dieselben Farben sind in `index.html` im `tailwind.config`-Block hinterlegt (fü
 - **Schriften** (Playfair Display, Montserrat, Cormorant Garamond), **Tailwind** und **Three.js**
   (Hero-Shader) werden online geladen. Mit Internet sieht alles perfekt aus; offline greifen
   elegante System-Schriften und der CSS-Verlauf-Fallback im Hero.
-- Das Kontaktformular sendet **ohne Server** über das E-Mail-Programm des Besuchers (`mailto:`).
-  Wenn du echten Formular-Versand willst, lässt sich später ein Dienst wie Formspree o. Ä. einbinden.
+- Das Kontaktformular sendet über **`contact.php`** direkt an `info@femmetality.com` (braucht PHP auf dem
+  Server, bei Hostinger vorhanden). Empfänger ändern: oben in `contact.php` bei `EMPFAENGER`.
 - Die Seite ist responsiv (Handy/Tablet/Desktop), barrierearm (Tastatur-bedienbar, sichtbarer Fokus)
   und respektiert „Bewegung reduzieren"-Einstellungen.

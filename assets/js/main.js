@@ -98,39 +98,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---- Kontaktformular → mailto -------------------------------- */
+  /* ---- Kontaktformular → contact.php --------------------------- */
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
+  const MAIL = "info@femmetality.com";
   // Meldungen in der Sprache der jeweiligen Seite (<html lang="…">)
   const FORM_TEXT = {
-    de: { missing: "Bitte fülle alle Felder aus.", invalid: "Bitte gib eine gültige E-Mail-Adresse ein.", sent: "Dein E-Mail-Programm öffnet sich — danke für deine Nachricht!" },
-    en: { missing: "Please fill in all fields.", invalid: "Please enter a valid email address.", sent: "Your email app is opening — thank you for your message!" },
-    sr: { missing: "Molim te, popuni sva polja.", invalid: "Molim te, unesi ispravnu e-mail adresu.", sent: "Otvara se tvoj e-mail program — hvala ti na poruci!" },
+    de: {
+      missing: "Bitte fülle alle Felder aus.",
+      invalid: "Bitte gib eine gültige E-Mail-Adresse ein.",
+      length: "Deine Nachricht ist zu lang (höchstens 5000 Zeichen).",
+      sending: "Wird gesendet …",
+      sent: "Danke! Deine Nachricht ist angekommen. Ich melde mich persönlich bei dir.",
+      failed: `Das hat leider nicht geklappt. Schreib mir bitte direkt an ${MAIL}.`,
+    },
+    en: {
+      missing: "Please fill in all fields.",
+      invalid: "Please enter a valid email address.",
+      length: "Your message is too long (5000 characters at most).",
+      sending: "Sending …",
+      sent: "Thank you! Your message has arrived. I will get back to you personally.",
+      failed: `Sorry, that didn't work. Please write to me directly at ${MAIL}.`,
+    },
+    sr: {
+      missing: "Molim te, popuni sva polja.",
+      invalid: "Molim te, unesi ispravnu e-mail adresu.",
+      length: "Tvoja poruka je preduga (najviše 5000 karaktera).",
+      sending: "Šalje se …",
+      sent: "Hvala ti! Tvoja poruka je stigla. Javiću ti se lično.",
+      failed: `Nažalost, slanje nije uspelo. Piši mi direktno na ${MAIL}.`,
+    },
   };
-  const formText = FORM_TEXT[document.documentElement.lang] || FORM_TEXT.de;
-  form?.addEventListener("submit", (e) => {
+  const lang = FORM_TEXT[document.documentElement.lang] ? document.documentElement.lang : "de";
+  const formText = FORM_TEXT[lang];
+  const showNote = (text, isError) => {
+    note.textContent = text;
+    note.style.color = isError ? "#A23B3B" : "#2d4a3e";
+  };
+
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const message = form.message.value.trim();
 
-    if (!name || !email || !message) {
-      note.textContent = formText.missing;
-      note.style.color = "#A23B3B";
-      return;
-    }
+    if (!name || !email || !message) return showNote(formText.missing, true);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      note.textContent = formText.invalid;
-      note.style.color = "#A23B3B";
+      showNote(formText.invalid, true);
       form.email.focus();
       return;
     }
+    if (message.length > 5000) return showNote(formText.length, true);
 
-    const subject = encodeURIComponent(`Anfrage von ${name} — Femmetality`);
-    const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
-    window.location.href = `mailto:info@femmetality.com?subject=${subject}&body=${body}`;
+    const data = new FormData(form);
+    data.set("lang", lang);
+    button.disabled = true;
+    showNote(formText.sending, false);
 
-    note.textContent = formText.sent;
-    note.style.color = "#2d4a3e";
+    try {
+      const res = await fetch("contact.php", { method: "POST", body: data });
+      const result = await res.json();
+      if (result.ok) {
+        form.reset();
+        showNote(formText.sent, false);
+      } else {
+        // Eingaben bleiben stehen, damit nichts verloren geht
+        showNote(formText[result.error] || formText.failed, true);
+      }
+    } catch {
+      showNote(formText.failed, true);
+    } finally {
+      button.disabled = false;
+    }
   });
 });
