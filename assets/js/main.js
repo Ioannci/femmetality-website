@@ -103,9 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const note = document.getElementById("form-note");
   // Meldungen in der Sprache der jeweiligen Seite (<html lang="…">)
   const FORM_TEXT = {
-    de: { missing: "Bitte fülle alle Felder aus.", sent: "Dein E-Mail-Programm öffnet sich — danke für deine Nachricht!" },
-    en: { missing: "Please fill in all fields.", sent: "Your email app is opening — thank you for your message!" },
-    sr: { missing: "Molim te, popuni sva polja.", sent: "Otvara se tvoj e-mail program — hvala ti na poruci!" },
+    de: { missing: "Bitte fülle alle Felder aus.", invalid: "Bitte gib eine gültige E-Mail-Adresse ein.", sent: "Dein E-Mail-Programm öffnet sich — danke für deine Nachricht!" },
+    en: { missing: "Please fill in all fields.", invalid: "Please enter a valid email address.", sent: "Your email app is opening — thank you for your message!" },
+    sr: { missing: "Molim te, popuni sva polja.", invalid: "Molim te, unesi ispravnu e-mail adresu.", sent: "Otvara se tvoj e-mail program — hvala ti na poruci!" },
   };
   const formText = FORM_TEXT[document.documentElement.lang] || FORM_TEXT.de;
   form?.addEventListener("submit", (e) => {
@@ -117,6 +117,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!name || !email || !message) {
       note.textContent = formText.missing;
       note.style.color = "#A23B3B";
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      note.textContent = formText.invalid;
+      note.style.color = "#A23B3B";
+      form.email.focus();
       return;
     }
 
