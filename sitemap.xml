@@ -26,6 +26,14 @@
   </url>
   <url>
     <loc>https://femmetality.com/sich-selbst-verloren.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://femmetality.com/sich-selbst-verloren.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://femmetality.com/kako-ponovo-pronaci-sebe.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://femmetality.com/kako-ponovo-pronaci-sebe.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://femmetality.com/sich-selbst-verloren.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://femmetality.com/kako-ponovo-pronaci-sebe.html"/>
     <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
