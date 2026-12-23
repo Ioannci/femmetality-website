@@ -103,5 +103,7 @@ Dieselben Farben sind in `index.html` im `tailwind.config`-Block hinterlegt (fü
   elegante System-Schriften und der CSS-Verlauf-Fallback im Hero.
 - Das Kontaktformular sendet über **`contact.php`** direkt an `info@femmetality.com` (braucht PHP auf dem
   Server, bei Hostinger vorhanden). Empfänger ändern: oben in `contact.php` bei `EMPFAENGER`.
+- **Suchmaschinen:** Hauptadresse ist `https://femmetality.com/` (im Kopfbereich der drei Sprachseiten, in `sitemap.xml`
+  und `robots.txt`). Vorschaubild beim Teilen: `assets/img/og-femmetality.jpg` (1200 × 630).
 - Die Seite ist responsiv (Handy/Tablet/Desktop), barrierearm (Tastatur-bedienbar, sichtbarer Fokus)
   und respektiert „Bewegung reduzieren"-Einstellungen.

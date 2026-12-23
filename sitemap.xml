@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://femmetality.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://femmetality.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://femmetality.com/en.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://femmetality.com/sr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://femmetality.com/en.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://femmetality.com/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://femmetality.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://femmetality.com/en.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://femmetality.com/sr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://femmetality.com/en.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://femmetality.com/sr.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://femmetality.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://femmetality.com/en.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://femmetality.com/sr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://femmetality.com/en.html"/>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+</urlset>
